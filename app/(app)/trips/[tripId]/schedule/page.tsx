@@ -83,7 +83,7 @@ export default function Schedule() {
     trip.id,
   );
   const { data: files, reload: reloadFiles } = useLive(
-    async () => must(await db().from("trip_files").select("*").eq("trip_id", trip.id).order("created_at", { ascending: false })) as TripFile[],
+    async () => must(await db().from("trip_files").select("*").eq("trip_id", trip.id).order("position")) as TripFile[],
     trip.id,
   );
   const tripFiles = files ?? [];

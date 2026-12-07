@@ -203,6 +203,8 @@
   "files.zoomOut": "નાનું કરો",
   "files.noPreview": "આ ફાઇલ અહીં બતાવી શકાતી નથી.",
   "files.openOutside": "નવી ટેબમાં ખોલો",
+  "files.search": "નામ કે વ્યક્તિથી શોધો",
+  "files.noMatch": "તમારી શોધ મુજબ કોઈ ફાઇલ નથી.",
   "files.title": "ટ્રિપની ફાઇલો",
   "files.upload": "ફાઇલ ચડાવો",
   "files.uploading": "ચડે છે…",

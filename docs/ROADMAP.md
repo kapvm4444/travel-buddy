@@ -8,6 +8,7 @@
 - [x] Trips, trip home, add by name/email, invite link, End/Reopen, delete
 - [x] Schedule: days, add/edit, place search + pin, day map, drag to reorder / move day, overlap warning, "Now" line, WhatsApp share
 - [x] Expenses: equal/exact, bill photo, who gives whom, mark as paid, by type/day, share
+- [x] Arrange and search files (D-088)
 - [x] File labels and in-app preview (D-087; check on real phones)
 - [x] "Add to home screen" button (D-085; test on real phones after deploy)
 - [x] Packing list with drag reorder

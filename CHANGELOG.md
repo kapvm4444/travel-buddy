@@ -13,6 +13,12 @@ Format:
 
 ---
 
+## 2026-12-07 - Files: arrange by drag, and search
+- Type: feature, schema
+- What changed: D-088. Members drag files into their own order (one order for the whole trip, new uploads on top); a search box finds files by label, file name or who uploaded. Dragging and "Delete all files" are hidden while searching. The file picker on a plan follows the same order. Migration `0009_file_order.sql`.
+- Files / docs touched: app/(app)/trips/[tripId]/files/page.tsx, schedule/page.tsx, lib/packing.ts, lib/types.ts, messages/*.json, supabase/migrations/0009, tests/db.test.mjs, docs/*
+- By: Claude Sonnet 5.5
+
 ## 2026-12-07 - Files: labels and in-app preview; tab "Packing list"
 - Type: feature, schema, deps
 - What changed: D-087. After an upload a pop-up asks for a name for each file (can be skipped); a pencil changes it later; the stored file and its name are unchanged. Files, plan attachments and bills now open in an almost full screen preview inside the app (close button top right, zoom buttons, pinch, Ctrl + wheel) instead of a new tab. New dependency `pdfjs-dist` 6.5.438 (loaded only when a PDF is opened). Migration `0008_file_label.sql` run on Supabase. The bottom tab now says "Packing list".

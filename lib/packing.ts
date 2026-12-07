@@ -19,7 +19,7 @@ export const parseQty = (text: string) => Number(text.replace(/\D/g, "").slice(0
  * New section and position for the dragged items. `overId` is the item they were dropped on,
  * or null when dropped on a section itself (they go to its end). Only moved rows change.
  */
-export function drop(items: PackingItem[], moving: Set<string>, activeId: string, section: string | null, overId: string | null) {
+export function drop<T extends Pick<PackingItem, "id" | "section_id" | "position">>(items: T[], moving: Set<string>, activeId: string, section: string | null, overId: string | null) {
   const group = items.filter((x) => x.section_id === section);
   const moved = items.filter((x) => moving.has(x.id));
   const rest = group.filter((x) => !moving.has(x.id));

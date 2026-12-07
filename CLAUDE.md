@@ -42,7 +42,7 @@ Not a product. No public signup marketing, no payments, no roles inside a trip (
 | Path | What |
 |---|---|
 | `app/`, `components/`, `lib/`, `messages/` | The app (pages, shared UI, helpers, English + Gujarati texts) |
-| `supabase/migrations/` | Database SQL, run in order (0001 to 0008). Run new ones in the Supabase SQL editor |
+| `supabase/migrations/` | Database SQL, run in order (0001 to 0009). Run new ones in the Supabase SQL editor |
 | `supabase/email-templates/` | Login email HTML (pasted into three Supabase templates) |
 | `scripts/` | `admin-hash.mjs` (admin password hash), `dev-login-code.mjs` (test-only login code for `+test` emails) |
 | `tests/` | `npm test` (money, texts, requests, database rules) |

@@ -203,6 +203,8 @@
   "files.zoomOut": "Zoom out",
   "files.noPreview": "This file cannot be shown here.",
   "files.openOutside": "Open in a new tab",
+  "files.search": "Search by name or person",
+  "files.noMatch": "No file matches your search.",
   "files.title": "Trip files",
   "files.upload": "Upload file",
   "files.uploading": "Uploading…",

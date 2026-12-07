@@ -107,6 +107,7 @@ Source of truth for **what** the app does. Update this when behavior changes.
 
 ## 6. Trip files (documents vault)
 
+- Members can drag files into their own order (same order for everyone; new uploads on top) and search by name, label or uploader (D-088).
 - After uploading, the person can give each file a name (label); editable later; the file keeps its own name (D-087).
 - Tapping a file (also on a plan or a bill) shows it inside the app, almost full screen, with zoom and a close button.
 - Upload PDF / images (tickets, bookings, ID copies, bill photos). Max 8 MB per file (D-054); photos are compressed first.
