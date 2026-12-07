@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_NAME, sessionCookie, supabaseKey, supabaseUrl } from "@/lib/supabase/config";
 import { isHttps, isSessionCookie } from "@/lib/request";
 
-const PUBLIC = ["/login", "/admin", "/api/ping", "/api/reset", "/code"]; // /admin has its own server-side check
+const PUBLIC = ["/login", "/admin", "/api/ping", "/api/reset"]; // /admin has its own server-side check
 
 export async function proxy(request: NextRequest) {
   const url = supabaseUrl();

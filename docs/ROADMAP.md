@@ -41,7 +41,7 @@
 - [x] shadcn-style admin dashboard with sidebar
 
 ## Later stage
-- [ ] One-tap copy of the email code via the deployed `/code` page
+- [x] Email shows only the code; Copy code button and `/code` page removed (D-089)
 
 ## Later ideas
 Copy packing list from a previous trip, trip info board, polls, budget, activity log, realtime, percent/share split, Hindi.
@@ -55,7 +55,7 @@ Copy packing list from a previous trip, trip info board, polls, budget, activity
 - [x] Email: rounded card, one Copy code button, no "tap and hold" line (D-069)
 - [x] Download PDF of the schedule (D-068)
 - [x] New email template pasted into the three Supabase templates
-- [ ] Set Supabase Site URL to the real https domain after deploy
+- [x] Set Supabase Site URL to the real https domain
 - [x] Security headers, stale-login recovery, Try again / Start fresh screen (D-071..D-073)
 - [x] Avatar style: Thumbs, all random (D-074); lab page deleted
 - [ ] Small UI corrections the owner mentioned (to be listed)

@@ -54,7 +54,7 @@ Project: Mumbai (`ap-south-1`).
 
 
 ## Email template button (D-069)
-The login email's **Copy code** button opens `{{ .SiteURL }}/code#<code>`. In Supabase: Authentication > URL Configuration > **Site URL** must be the real https domain (`https://travel.khush.pro`) once deployed; until then the button points at the wrong place. The template is `supabase/email-templates/login-code.html` (paste it into all three templates: Magic link / OTP, Confirm sign up, Change email).
+The login email shows only the code, with no button and no link (D-089). The template is `supabase/email-templates/login-code.html` (paste it into all three templates: Magic link / OTP, Confirm sign up, Change email). In Supabase, Authentication > URL Configuration > **Site URL** is `https://travel.khush.pro`.
 
 
 ## If `npm run dev` shows "Something went wrong" or will not start

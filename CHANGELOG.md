@@ -13,6 +13,12 @@ Format:
 
 ---
 
+## 2026-12-07 - Login email shows only the code; no localhost links
+- Type: fix, config
+- What changed: D-089. The "Copy code" button is removed from the login email and the `/code` page is deleted. The email's localhost address came from the Supabase Site URL setting, now `https://travel.khush.pro`; the new template is pasted into the three Supabase email templates. No hard-coded address of the app is left in the code that redirects anywhere.
+- Files / docs touched: supabase/email-templates/login-code.html, app/code (deleted), proxy.ts, docs/*
+- By: Claude Sonnet 5.5
+
 ## 2026-12-07 - Files: arrange by drag, and search
 - Type: feature, schema
 - What changed: D-088. Members drag files into their own order (one order for the whole trip, new uploads on top); a search box finds files by label, file name or who uploaded. Dragging and "Delete all files" are hidden while searching. The file picker on a plan follows the same order. Migration `0009_file_order.sql`.

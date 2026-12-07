@@ -19,7 +19,6 @@ Auth is **not** reachable through the bridge. Login, sign out and contact change
 ```
 proxy.ts                       login guard + rolling 90-day cookie (Next 16 "middleware")
 app/login/                     page + server actions (send / verify code)
-app/code/                      public page behind the email "Copy code" button (code after #; copies on open or on tap)
 app/(app)/inbox/               trip invitations (accept / decline); bell with count on the trip list
 components/trip-pdf.tsx        print-only plan page behind "Download PDF" (print dialog -> Save as PDF)
 components/account-menu.tsx    avatar button + Menu pop-up in trip headers (My trips, Inbox, Profile, Settings)

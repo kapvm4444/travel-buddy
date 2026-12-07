@@ -61,7 +61,7 @@ Login (real mail), wrong code, onboarding, sign out, email change (both codes), 
 Data now: empty, apart from the **owner's own real account** (kapvm4444@gmail.com, "Haridwar 2026" trip, created 2026-12-01). Never delete it. Test accounts use `khushvachhani47+testN@gmail.com`; delete them and their trips after each test.
 
 ## Next actions (in order)
-0. Set Supabase Site URL to the real https domain after deploy (now `http://localhost:3000`, so the email button opens the local /code page).
+0. Done 2026-12-07: Supabase Site URL is `https://travel.khush.pro`; the email has no button (D-089).
 1. **Real phones** on the home network (`npm run build && npm start`): touch drag and swipe, keyboard over Save, safe areas, native date/time pickers, back gesture on Android and iOS.
 2. Owner checks a received code email in Gmail.
 3. Gujarati wording review by a native speaker.
@@ -79,7 +79,7 @@ See `OPEN_QUESTIONS.md`. Push only when asked.
 Coral on zinc, Lively motion, dialogs for questions, mobile first and PC friendly (D-061), email codes only (6 digits), payer can be any member (D-066), people join by invitation (D-065), End Trip by creator, 8 MB files, open-source maps, no env value in the browser, neo-brutalist **email** (the app itself keeps its shadcn-style look).
 
 ## Not deployed yet
-Domains `travel.khush.pro`, `travel.idestinytechlab.com` (owner handles DNS). The email "Copy code" button points to `travel.khush.pro/code` and works only after deploy.
+Domains `travel.khush.pro` (live), `travel.idestinytechlab.com` (owner handles DNS). The login email shows only the code (D-089).
 
 ## How the owner likes to work
 - Discuss new features before building them; build when told.
