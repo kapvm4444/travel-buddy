@@ -17,8 +17,7 @@ export function TripSwitcher() {
   const [, , tripId, ...section] = usePathname().split("/");
   const { open, show, close, follow } = useLinkMenu();
   const { data: trips } = useLive(async () => must(await db().from("trips").select("*").order("start_date")) as Trip[], "trips");
-  // two lines must still fit the header's height: pages pin their own bars right under it
-  const title = <span className="line-clamp-2 break-words leading-[1.375rem]">{trips?.find((x) => x.id === tripId)?.name}</span>;
+  const title = <span className="min-w-0 break-words">{trips?.find((x) => x.id === tripId)?.name}</span>;
   if ((trips?.length ?? 0) < 2) return title;
 
   const href = (id: string) => ["/trips", id, ...section].join("/");

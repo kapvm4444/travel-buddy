@@ -6,8 +6,9 @@ import { Avatar } from "@/components/avatar";
 import { useConfirm } from "@/components/confirm";
 import { useMe } from "@/components/me";
 import { OtpInput } from "@/components/otp-input";
-import { confirmEmailChange, requestEmailChange, signOut as endSession } from "@/app/account-actions";
+import { confirmEmailChange, requestEmailChange } from "@/app/account-actions";
 import { InstallButton } from "@/components/install";
+import { useLogOut } from "@/components/log-out";
 import { Button, Card, Field, Header, Sheet, cx, inputClass } from "@/components/ui";
 import { OTP_LENGTH } from "@/lib/app-config";
 import { useI18n } from "@/lib/i18n";
@@ -33,6 +34,7 @@ export default function ProfilePage() {
   const { t, lang, setLang } = useI18n();
   const { me, reload } = useMe();
   const ask = useConfirm();
+  const logOut = useLogOut();
   const [name, setName] = useState(me.name);
   const [theme, setTheme] = useState<ThemeChoice>("auto");
   const [change, setChange] = useState(false);
@@ -103,12 +105,6 @@ export default function ProfilePage() {
     toast.success(t("profile.updated"));
   }
 
-  async function signOut() {
-    if (!(await ask({ title: t("profile.signOutAsk"), yes: t("profile.signOut") }))) return;
-    await endSession();
-    location.replace("/login");
-  }
-
   return (
     <>
       <Header title={t("profile.title")} back="/" />
@@ -176,7 +172,7 @@ export default function ProfilePage() {
           </div>
         </Card>
         <InstallButton className="w-full border border-line bg-card" />
-        <Button variant="outline" className="w-full" onClick={signOut}>
+        <Button variant="outline" className="w-full" onClick={logOut}>
           <LuLogOut /> {t("profile.signOut")}
         </Button>
       </main>

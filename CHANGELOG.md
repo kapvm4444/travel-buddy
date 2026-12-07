@@ -13,6 +13,12 @@ Format:
 
 ---
 
+## 2026-12-07 - Trip name on its own row; "Log out" in the menu
+- Type: fix, feature
+- What changed: D-091. On phones the trip name was squeezed to a few letters. Trip screens now have a top bar with only buttons (back, settings on trip home, theme, language, avatar menu) and the trip name on a full row below. "Sign out" is renamed "Log out" and is also in the avatar menu, with the same question before logging out.
+- Files / docs touched: components/ui.tsx, trip-switcher.tsx, account-menu.tsx, log-out.ts (new), app/(app)/profile/page.tsx, messages/*.json, docs/*
+- By: Claude Sonnet 5.5
+
 ## 2026-12-07 - Longer file labels
 - Type: change, schema
 - What changed: D-090. A file label can now be 256 characters instead of 80 (input box and database rule). Migration `0010_label_256.sql`.

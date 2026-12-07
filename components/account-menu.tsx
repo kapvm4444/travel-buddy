@@ -2,9 +2,10 @@
 // On trip screens: one avatar button that opens a menu with the ways out of the trip (D-083).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LuInbox, LuLuggage, LuSettings, LuUser } from "react-icons/lu";
+import { LuInbox, LuLogOut, LuLuggage, LuSettings, LuUser } from "react-icons/lu";
 import { Avatar } from "@/components/avatar";
 import { InstallButton } from "@/components/install";
+import { useLogOut } from "@/components/log-out";
 import { useMe } from "@/components/me";
 import { Sheet } from "@/components/ui";
 import { useLinkMenu } from "@/lib/back-close";
@@ -19,6 +20,7 @@ export function AccountMenu() {
   const path = usePathname();
   const tripId = path.match(/^\/trips\/([^/]+)/)?.[1];
   const { open, show, close, follow } = useLinkMenu();
+  const logOut = useLogOut();
   const { data: invites } = useLive(async () => must(await db().rpc("my_invites")) as Invite[], "invites");
   const count = invites?.length ?? 0;
 
@@ -52,6 +54,9 @@ export function AccountMenu() {
           )}
           {/* same look as the rows above */}
           <InstallButton className="w-full !min-h-14 !justify-start !gap-3 border border-line !px-3" />
+          <button type="button" onClick={logOut} className={`${row} w-full text-give`}>
+            <LuLogOut /> {t("profile.signOut")}
+          </button>
         </div>
       </Sheet>
     </>

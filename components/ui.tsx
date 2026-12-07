@@ -145,8 +145,9 @@ export function ThemeToggle() {
 }
 
 /**
- * Trip screens all start with the same bar: back arrow and trip name (which switches trips).
- * Their own `title` and buttons come in a row below it. Trip home has no such row.
+ * Trip screens start with a bar of buttons only (back, theme, language, menu); the trip name
+ * (which switches trips) has the whole row under it, then the screen's `title` and buttons (D-091).
+ * Trip home has no title row.
  */
 export function Header({ title, back, children }: { title?: string; back?: string; children?: React.ReactNode }) {
   const router = useRouter();
@@ -161,20 +162,23 @@ export function Header({ title, back, children }: { title?: string; back?: strin
     <header className="sticky top-0 z-30 bg-bg/95 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur">
       <div className="tb-bar flex items-center gap-2">
       {back && (
-        <button onClick={() => router.push(back)} aria-label={t("common.back")} className="press -ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-xl">
+        <button onClick={() => router.push(back)} aria-label={t("common.back")} className={cx("press -ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-xl", inTrip && "mr-auto")}>
           <LuArrowLeft size={24} />
         </button>
       )}
-      <h1 className="min-w-0 flex-1 text-xl font-extrabold leading-tight">
-          {inTrip ? <TripSwitcher /> : <span className="line-clamp-2 break-words">{title}</span>}
-        </h1>
+      {!inTrip && <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-xl font-extrabold leading-tight">{title}</h1>}
       {!below && children}
       <ThemeToggle />
       <LangToggle />
       {inTrip && <AccountMenu />}
       </div>
     </header>
-    {/* not inside the header, so it scrolls away and leaves room on a phone */}
+    {/* not inside the header, so these scroll away and leave room on a phone; pages pin bars at the header's height */}
+    {inTrip && (
+      <h1 className="px-4 py-1 text-2xl font-extrabold leading-tight md:mx-auto md:w-full md:max-w-[64rem] md:px-6">
+        <TripSwitcher />
+      </h1>
+    )}
     {below && (
       <div className="flex min-h-11 items-center gap-2 px-4 md:mx-auto md:w-full md:max-w-[64rem] md:px-6">
         <h2 className="min-w-0 flex-1 break-words text-lg font-bold">{title}</h2>

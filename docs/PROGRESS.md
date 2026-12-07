@@ -13,6 +13,7 @@ Last updated: 2026-12-07
 **Base project complete, tested in desktop Chrome and in the production build** (`npm run build` + `npm start` on the LAN IP, 2026-12-02). Email code is the only login (D-064). Left: real phones, deploy, first git commit.
 
 ## UI round 2 (owner's small changes, started 2026-12-02)
+15. Trip header split into two rows and "Log out" added to the avatar menu (D-091). Check on a real phone after deploy.
 14. File label limit raised to 256 (D-090); migration 0010 run on Supabase 2026-12-07.
 13. Files page: drag to arrange + search (D-088) done; migration 0009 run; tested in desktop Chrome (order kept after reload; search by label, file name, uploader). Two dummy test files are in "Lonavala Weekend" again; delete after checking. Drag by touch not yet checked on a real phone.
 12. Files page: labels + in-app preview done (D-087), tested in desktop Chrome with a 5-page PDF and an image; migration 0008 run. Two test files left in "Lonavala Weekend" (ABC1257.pdf, IMG_8841.png) for the owner's phone check; delete afterwards. **Still to check on a real phone:** pinch zoom, PDF preview on iPhone and Android, packing list gestures.
