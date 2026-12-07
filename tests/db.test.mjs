@@ -127,6 +127,8 @@ test("schema: security rules and money invariants", async () => {
   assert.equal((await as(B, "update trip_files set label = 'Ticket' returning label"))[0].label, "Ticket");
   assert.equal((await as(C, "update trip_files set label = 'x' returning id")).length, 0);
   await assert.rejects(as(A, "update trip_files set name = 'x'"), /permission denied/);
+  assert.equal((await as(B, "update trip_files set label = repeat('a', 256) returning id")).length, 1);
+  await assert.rejects(as(B, "update trip_files set label = repeat('a', 257)"), /trip_files_label_check/);
   // members can arrange files; a new file gets a place on its own
   assert.equal((await as(B, "update trip_files set position = position - 1 where position < 0 returning id")).length, 1);
   assert.equal((await as(C, "update trip_files set position = 0 returning id")).length, 0);

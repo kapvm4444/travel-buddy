@@ -122,7 +122,7 @@ Invariant: `SUM(share_paise) = expenses.amount_paise`. Enforce by writing expens
 | size_bytes | bigint | |
 | mime | text | |
 | uploaded_by | uuid | |
-| label | text, null, up to 80 | name chosen by members; members may update it (open trips) |
+| label | text, null, up to 256 | name chosen by members; members may update it (open trips) |
 | position | double precision, default minus the upload time | shared order, smaller first; members may update it |
 
 ## RLS (summary)

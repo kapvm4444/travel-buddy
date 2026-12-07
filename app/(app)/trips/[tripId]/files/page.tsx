@@ -195,7 +195,7 @@ function NameForm({ files, onSave, onSkip }: { files: TripFile[]; onSave: (label
       {files.map((f) => (
         <div key={f.id}>
           <Field label={f.name}>
-            <input className={inputClass} value={labels[f.id]} maxLength={80} placeholder={t("files.nameHint")} onChange={(e) => setLabels({ ...labels, [f.id]: e.target.value })} />
+            <input className={inputClass} value={labels[f.id]} maxLength={256} placeholder={t("files.nameHint")} onChange={(e) => setLabels({ ...labels, [f.id]: e.target.value })} />
           </Field>
           <button type="button" onClick={async () => !(await previewFile(f)) && toast.error(t("common.error"))} className="min-h-11 text-sm font-semibold underline">
             {t("files.look")}

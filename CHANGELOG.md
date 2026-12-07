@@ -13,6 +13,12 @@ Format:
 
 ---
 
+## 2026-12-07 - Longer file labels
+- Type: change, schema
+- What changed: D-090. A file label can now be 256 characters instead of 80 (input box and database rule). Migration `0010_label_256.sql`.
+- Files / docs touched: app/(app)/trips/[tripId]/files/page.tsx, supabase/migrations/0010, tests/db.test.mjs, docs/*, CLAUDE.md
+- By: Claude Sonnet 5.5
+
 ## 2026-12-07 - Login email shows only the code; no localhost links
 - Type: fix, config
 - What changed: D-089. The "Copy code" button is removed from the login email and the `/code` page is deleted. The email's localhost address came from the Supabase Site URL setting, now `https://travel.khush.pro`; the new template is pasted into the three Supabase email templates. No hard-coded address of the app is left in the code that redirects anywhere.
