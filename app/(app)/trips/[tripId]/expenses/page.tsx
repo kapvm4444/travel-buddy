@@ -15,7 +15,8 @@ import { must, useLive } from "@/lib/use-live";
 import { useDraft } from "@/lib/use-draft";
 import { dayDiff, fmtDate, todayStr } from "@/lib/dates";
 import { equalSplit, inr, toPaise } from "@/lib/money";
-import { openTripFile, uploadTripFile, FileProblem } from "@/lib/files";
+import { uploadTripFile, FileProblem } from "@/lib/files";
+import { previewFile } from "@/components/file-preview";
 import { EXPENSE_CATEGORIES, type Expense, type ExpenseCategory, type TripFile } from "@/lib/types";
 
 const PAGE = 20; // expenses loaded at a time
@@ -280,7 +281,7 @@ export default function Expenses() {
                         <span className="flex shrink-0 flex-col items-end gap-2">
                           <span className="font-display text-2xl font-bold tabular-nums">{inr(e.amount_paise)}</span>
                           {billFile && (
-                            <button onClick={() => openTripFile(billFile.storage_path)} aria-label={t("money.viewBill")} className="press grid h-11 w-11 place-items-center rounded-xl border border-line">
+                            <button onClick={() => previewFile(billFile)} aria-label={t("money.viewBill")} className="press grid h-11 w-11 place-items-center rounded-xl border border-line">
                               <LuReceipt />
                             </button>
                           )}
@@ -456,7 +457,7 @@ export default function Expenses() {
                 <input type="file" accept="image/*,application/pdf" className="sr-only" disabled={busy} onChange={(e) => addBill(e.target.files?.[0])} />
               </label>
               {f.bill_file_id && (
-                <Button variant="outline" small onClick={() => bill && openTripFile(bill.storage_path)}>
+                <Button variant="outline" small onClick={() => bill && previewFile(bill)}>
                   {bill ? t("money.viewBill") : t("money.billRemoved")}
                 </Button>
               )}

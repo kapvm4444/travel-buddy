@@ -122,6 +122,12 @@ test("schema: security rules and money invariants", async () => {
   assert.equal((await as(A, "delete from trip_files returning id")).length, 1);
   await as(A, "select reopen_trip($1)", [t]);
 
+  // a file label can be changed by members, nothing else of the file can
+  await db.query("insert into trip_files (trip_id, storage_path, name, size_bytes) values ($1::uuid, $1::text || '/b.pdf', 'b.pdf', 1)", [t]);
+  assert.equal((await as(B, "update trip_files set label = 'Ticket' returning label"))[0].label, "Ticket");
+  assert.equal((await as(C, "update trip_files set label = 'x' returning id")).length, 0);
+  await assert.rejects(as(A, "update trip_files set name = 'x'"), /permission denied/);
+
   // packing list is private
   await as(A, "insert into packing_items (trip_id, text) values ($1,'Charger')", [t]);
   assert.equal((await as(B, "select * from packing_items")).length, 0);

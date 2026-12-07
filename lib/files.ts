@@ -65,19 +65,6 @@ export async function uploadTripFile(tripId: string, file: File): Promise<TripFi
   return row.data as TripFile;
 }
 
-/** Opens a private file with a short-lived link. The tab is opened first so phones do not block it. */
-export async function openTripFile(path: string): Promise<boolean> {
-  const tab = window.open("", "_blank");
-  const { data, error } = await db().storage.from("trip-files").createSignedUrl(path, 300);
-  if (error) {
-    tab?.close();
-    return false;
-  }
-  if (tab) tab.location.href = data.signedUrl;
-  else location.href = data.signedUrl;
-  return true;
-}
-
 export async function removeTripFiles(files: { id: string; storage_path: string }[]) {
   const storage = await db().storage.from("trip-files").remove(files.map((f) => f.storage_path));
   if (storage.error) throw storage.error;

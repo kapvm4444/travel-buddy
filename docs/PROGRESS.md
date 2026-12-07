@@ -13,6 +13,7 @@ Last updated: 2026-12-07
 **Base project complete, tested in desktop Chrome and in the production build** (`npm run build` + `npm start` on the LAN IP, 2026-12-02). Email code is the only login (D-064). Left: real phones, deploy, first git commit.
 
 ## UI round 2 (owner's small changes, started 2026-12-02)
+12. Files page: labels + in-app preview done (D-087), tested in desktop Chrome with a 5-page PDF and an image; migration 0008 run. Two test files left in "Lonavala Weekend" (ABC1257.pdf, IMG_8841.png) for the owner's phone check; delete afterwards. **Still to check on a real phone:** pinch zoom, PDF preview on iPhone and Android, packing list gestures.
 11. Trip switcher now on every trip screen (D-086).
 10. Packing list v2 checked by owner ("looks good"). "Add to home screen" button built (D-085); one-tap install can only be tested on https after deploy, iPhone steps on a real iPhone. **Next: Files page changes (ask).**
 9. Packing list v2 (D-084) built, tests / typecheck / lint / build pass. Migration 0007 run on Supabase 2026-12-07; page loads. Behaviour not yet checked on a phone. **Next: owner checks it, then the Files page changes (not discussed yet, ask).**

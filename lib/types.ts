@@ -35,7 +35,7 @@ export type Settlement = {
 };
 export type TripFile = {
   id: string; trip_id: string; storage_path: string; name: string; size_bytes: number; mime: string | null;
-  uploaded_by: string | null; created_at: string;
+  uploaded_by: string | null; created_at: string; label: string | null;
 };
 export type PackingItem = { id: string; trip_id: string; text: string; packed: boolean; position: number; qty: number | null; section_id: string | null };
 export type PackingSection = { id: string; trip_id: string; name: string; position: number };

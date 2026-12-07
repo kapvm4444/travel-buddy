@@ -13,6 +13,12 @@ Format:
 
 ---
 
+## 2026-12-07 - Files: labels and in-app preview; tab "Packing list"
+- Type: feature, schema, deps
+- What changed: D-087. After an upload a pop-up asks for a name for each file (can be skipped); a pencil changes it later; the stored file and its name are unchanged. Files, plan attachments and bills now open in an almost full screen preview inside the app (close button top right, zoom buttons, pinch, Ctrl + wheel) instead of a new tab. New dependency `pdfjs-dist` 6.5.438 (loaded only when a PDF is opened). Migration `0008_file_label.sql` run on Supabase. The bottom tab now says "Packing list".
+- Files / docs touched: components/file-preview.tsx (new), app/(app)/trips/[tripId]/files/page.tsx, app/(app)/layout.tsx, expenses/page.tsx, components/plan-files.tsx, components/trip.tsx, lib/files.ts, lib/types.ts, messages/*.json, supabase/migrations/0008, tests/db.test.mjs, package.json, docs/*
+- By: Claude Sonnet 5.5
+
 ## 2026-12-07 - First git commit
 - Type: config
 - What changed: whole project committed for the first time, remote `origin` added by the owner, database migrations 0005 to 0007 confirmed present in Supabase. Not pushed or deployed yet.

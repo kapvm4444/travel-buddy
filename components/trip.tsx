@@ -106,7 +106,7 @@ export function TripProvider({ children }: { children: React.ReactNode }) {
           return (
             <Link key={href} href={href} aria-current={on ? "page" : undefined} className={cx("flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 text-xs md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-3 md:text-base", on ? "font-bold md:bg-sub" : "text-mut md:hover:bg-sub")}>
               <Icon size={22} className={on ? "text-pri" : undefined} />
-              <span className="max-w-full truncate px-0.5">{t(key)}</span>
+              <span className="line-clamp-2 max-w-full px-0.5 text-center leading-tight md:text-left">{t(key)}</span>
             </Link>
           );
         })}

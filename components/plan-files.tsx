@@ -4,7 +4,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { LuFileText, LuImage, LuPlus, LuUpload, LuX } from "react-icons/lu";
 import { useI18n } from "@/lib/i18n";
-import { FileProblem, openTripFile, uploadTripFile } from "@/lib/files";
+import { FileProblem, uploadTripFile } from "@/lib/files";
+import { previewFile } from "@/components/file-preview";
 import { cx, inputClass } from "@/components/ui";
 import type { Attachment, TripFile } from "@/lib/types";
 
@@ -24,13 +25,13 @@ export function FileChips({ attachments, files }: { attachments?: Attachment[] |
         <li key={a.file_id} className="min-w-0 max-w-full">
           <button
             type="button"
-            onClick={async () => (await openTripFile(file.storage_path)) || toast.error(t("common.error"))}
+            onClick={async () => (await previewFile(file)) || toast.error(t("common.error"))}
             className="press flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-line px-3 py-1 text-left"
           >
             <FileIcon file={file} />
             <span className="min-w-0">
-              <span className="block break-words text-sm font-semibold leading-tight">{a.label || file.name}</span>
-              {a.label && <span className="block truncate text-xs text-mut">{file.name}</span>}
+              <span className="block break-words text-sm font-semibold leading-tight">{a.label || file.label || file.name}</span>
+              {a.label && <span className="block truncate text-xs text-mut">{file.label || file.name}</span>}
             </span>
           </button>
         </li>
@@ -74,7 +75,7 @@ export function FilePicker({ tripId, files, value, onChange, onUploaded }: { tri
             <div className="min-w-0 flex-1 space-y-1">
               <p className="flex items-center gap-2 text-sm text-mut">
                 {file && <FileIcon file={file} />}
-                <span className="truncate">{file?.name ?? t("plan.fileGone")}</span>
+                <span className="truncate">{file ? file.label || file.name : t("plan.fileGone")}</span>
               </p>
               <input
                 className={cx(inputClass, "h-11")}
@@ -104,7 +105,7 @@ export function FilePicker({ tripId, files, value, onChange, onUploaded }: { tri
               <option value="">{t("plan.attachPick")}</option>
               {free.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.name}
+                  {f.label || f.name}
                 </option>
               ))}
             </select>

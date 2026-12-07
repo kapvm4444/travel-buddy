@@ -19,6 +19,7 @@ Versions as installed on 2026-12-01. Update this file when anything is added or 
 | vaul | 1.1 | Bottom sheets (what shadcn's Drawer uses) |
 | sonner | 2.0 | "Done" toasts |
 | react-icons (Lucide set) | 5.7 | All icons |
+| pdfjs-dist | 6.5 | Draws PDF pages in the file preview (loaded only when a PDF is opened) |
 | @dnd-kit/core, sortable, utilities | 6 / 10 / 3 | Drag to reorder plans and packing items, drop a plan on another day |
 | canvas-confetti | 1.9 | Confetti when all money is settled |
 | leaflet | 1.9 | Maps (day map, pin picker) |

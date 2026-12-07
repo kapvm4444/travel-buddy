@@ -107,8 +107,10 @@ Source of truth for **what** the app does. Update this when behavior changes.
 
 ## 6. Trip files (documents vault)
 
+- After uploading, the person can give each file a name (label); editable later; the file keeps its own name (D-087).
+- Tapping a file (also on a plan or a bill) shows it inside the app, almost full screen, with zoom and a close button.
 - Upload PDF / images (tickets, bookings, ID copies, bill photos). Max 8 MB per file (D-054); photos are compressed first.
-- List with name, size, uploaded by, date. Tap to view/download.
+- List with name, size, uploaded by, date. Tap to preview.
 - Visible to all trip members only.
 - **"Delete all files of this trip"** — creator or admin only, strong confirmation. Removes stored files only; schedule & expenses stay (bill photo links show "file removed").
 - Show storage used by this trip.
